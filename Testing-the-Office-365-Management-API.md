@@ -4,7 +4,7 @@ For a small tenant, and for testing purposes, PowerShell can be used both to col
 
 ## Collecting the audit logs
 
-The audit logs need to be collected continually to ensure none are missed.  For my test tenant, I set up a Windows task to download all the audit logs that became available during the previous day.  The task runs once a day.  The task itself simply calls a PowerShell script which in turns calls Test-ManagementActivityAPI.ps1:
+The audit logs need to be collected continually to ensure none are missed.  For my test tenant, I set up a Windows task to download all the audit logs that became available during the previous day.  The task runs once a day.  The task itself simply calls a PowerShell script which in turns calls [Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell/wiki/Test-ManagementActivityAPI.ps1):
 
 ```PowerShell
 $startDate = [DateTime]::Today.AddDays(-6) # The oldest date we can request
