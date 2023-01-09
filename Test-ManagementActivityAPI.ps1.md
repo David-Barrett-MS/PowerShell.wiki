@@ -2,7 +2,7 @@
 
 [Test-ManagementActivityAPI.ps1](https://github.com/David-Barrett-MS/PowerShell/blob/main/Office%20365%20Management%20API/Test-ManagementActivityAPI.ps1) is a PowerShell script that demonstrates how to connect to and interact with the [Office 365 Management API](https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference).
 
-# Test Process
+# Using the script to collect audit events
 
 The following procedure describes the full process for registering an application, enabling a subscription, and then downloading the data from that subscription (which for a new subscription will only be available 24 hours after creation).
 
