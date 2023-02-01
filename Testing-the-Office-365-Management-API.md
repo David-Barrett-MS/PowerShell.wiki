@@ -62,9 +62,9 @@ ab7b71d7-72e4-416a-8d57-4e44028aaffe         20 2023-01-04T10:42:25 ViewReport  
 32b078ef-c981-4656-ae34-44477eaf2185         20 2023-01-04T11:20:10 ShareReport   fc69f6a8-90cd-4047-977d-0c7689...
 ```
 
-## Further notes
+## Important notes
 
 - Please see [Troubleshooting the Office 365 Management API](https://learn.microsoft.com/en-us/office/office-365-management-api/troubleshooting-the-office-365-management-activity-api#frequently-asked-questions-about-the-office-365-management-activity-api) for answers to common questions regarding the API.
-- Usually audit events are made available to the Office 365 Management API within an hour or two, but some events may be delayed (per the FAQs linked above).  This means that you need to collate event logs over a long period (i.e. continually) to ensure you have all the available data.  You can't use the Office 365 Management API to download a day's worth of data (for example) and expect to find all the audit logs for that day available in that dataset.  The events may be spread out over several days of data collection (especially for large tenants).
+- Usually audit events are made available to the Office 365 Management API within an hour or two, but some events may be delayed (per the FAQs linked above).  This means that you need to collate event logs over a long period (i.e. continually) to ensure you have all the available data.  You can't use the Office 365 Management API to download a day's worth of data (for example) and expect to find all the audit logs for that day available in that dataset.  A small percentage of events may be spread out over several days of data collection (especially for large tenants).
 - The above PowerShell tests can't be used to comprehensively query the audit logs, because you won't be able to load all the events to be able to search.
 - In the sample above I am not securely storing the credentials (I have the secret key for the app registration exposed in the PS file on my lab machine).  Do not do this!  I shouldn't really even be doing that for testing, and will likely revisit the above when I have time to address this.
