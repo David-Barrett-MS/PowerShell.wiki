@@ -26,7 +26,7 @@ If the issue only reproduces when a filter is applied, you can add the relevant 
 ``.\Test-CalendarView.ps1 -AppId "appid" -TenantId "tenantid" -StartDate "2023/1/11" -EndDate "2023/1/12" -viewQuery "`$filter=contains(subject, 'test')"``
 - The script splits the time range into half hour periods and queries each in turn.  If there is a corrupt item within a given time range, the error should be reproduced.  If the error only reproduces with a filter applied, then the problematic items will be shown in the Fiddler trace (as the script will retry the request without a filter when an error is returned).
 - Once the time range has been determined, open the affected user's calendar and check the items in that range.  Usually it would be a single item causing the issue.
-- Make a note of the item details (you could export it or similar, but note that importing the same would likely brig back the issue), then delete it.
-- Confirm that the error no longer returns (e.g. run the script again).
+- Make a note of the item details (you could export it or similar, but note that importing the same would likely bring back the issue), then delete it.
+- Confirm that the error no longer occurs (e.g. run the script again).
 - Recreate the item, and test again.  At this point we'd expect the issue to be resolved.
 - Repeat the above three steps for any time range returning an error.
