@@ -4,7 +4,7 @@ The [Graph Calendar View API](https://learn.microsoft.com/en-us/graph/api/calend
 
 # Manual Troubleshooting Steps
 
-A corrupt item in the queried time range can cause Graph to return HTTP 500 with ErrorInternalServerError.  Other errors are likely to have other causes, so this article does not apply to those.  Sometimes the error will only occur with a particular filter applied (especially if these filters are what trigger the corrupted property or whatever else is wrong with the item).
+A corrupt item in the queried time range can cause Graph to return HTTP 500 with ErrorInternalServerError.  Other errors are likely to have other causes, so this article does not apply to those (though it may also assist in tracking down causes of a 404 error, which can occur with delegate access when permissions don't allow access to an item).  Sometimes the error will only occur with a particular filter applied (especially if these filters are what trigger the corrupted property or whatever else is wrong with the item).
 
 The manual steps to isolate such an issue are as follows:
 
