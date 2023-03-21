@@ -21,9 +21,13 @@ For a busy calendar, it can take some time to perform the manual steps described
 - If possible, also download and install Fiddler to capture the HTTP traffic while the script is run.  This is optional, but can provide helpful information (especially in cases where an issue only occurs with a specific filter applied).  You should start the Fiddler capture before running the script, and stop it once complete.
 - Collect the OAuth details needed to run the script.  You can use an existing application registration or create a new one.  The script supports both delegated and application permissions.
 - Run the script using the relevant parameters to reproduce the issue.  For example, if an error occurs when querying a 24 hour range for a specific mailbox, you could use this:
-``.\Test-CalendarView.ps1 -AppId "appid" -TenantId "tenantid" -StartDate "2023/1/11" -EndDate "2023/1/12" -OutputFolder "c:\temp\Calendar View Diag"``
+```
+.\Test-CalendarView.ps1 -AppId "appid" -TenantId "tenantid" -StartDate "2023/1/11" -EndDate "2023/1/12" -OutputFolder "c:\temp\Calendar View Diag"
+```
 If the issue only reproduces when a filter is applied, you can add the relevant filter (which will be appended to the Graph call) as follows:
-``.\Test-CalendarView.ps1 -AppId "appid" -TenantId "tenantid" -StartDate "2023/1/11" -EndDate "2023/1/12" -viewQuery "`$filter=contains(subject, 'test')"``
+```
+.\Test-CalendarView.ps1 -AppId "appid" -TenantId "tenantid" -StartDate "2023/1/11" -EndDate "2023/1/12" -viewQuery "`$filter=contains(subject, 'test')"
+```
 - The script splits the time range into half hour periods and queries each in turn.  If there is a corrupt item within a given time range, the error should be reproduced.  If the error only reproduces with a filter applied, then the problematic items will be shown in the Fiddler trace (as the script will retry the request without a filter when an error is returned).
 - Once the time range has been determined, open the affected user's calendar and check the items in that range.  Usually it would be a single item causing the issue.
 - Make a note of the item details (you could export it or similar, but note that importing the same would likely bring back the issue), then delete it.
