@@ -12,7 +12,9 @@ The manual process to register an application is described here: [Register your 
 
 The script can automate this process so long as you have the correct permissions in the tenant.  From a PowerShell console, run the following:
 
-`.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest" `
+```
+.\Test-ManagementActivityAPI.ps1 -RegisterAzureApplication -AzureApplicationName "ManagementAPITest"
+```
 
 When you run the above, the script will install any PowerShell modules required for the registration (you will be prompted) - AzureAD and any dependencies are required.
 
@@ -27,7 +29,9 @@ Once the application is registered, you will need to consent to the permissions.
 
 To start collecting data, the subscription must be started:
 
-`.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 AppId, TenantId and SecretKey in the above are those from the application registration in the first step.  The above will enable the subscription for all known content types (to specify just one content type, you can use the `-ContentType` parameter).
 
@@ -37,7 +41,9 @@ Assuming no errors are displayed during this step, the subscription will now be 
 
 To test audit data retrieval (after at least 24 hours have passed since starting the subscription):
 
-`.\Test-ManagementActivityAPI.ps1 -RetrieveContent -SaveContentPath "c:\temp\auditdata" -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -RetrieveContent -SaveContentPath "c:\temp\auditdata" -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 The above will list all content blobs that have become available in the previous 24 hours and then download and save them to the given path.  If data is downloaded and saved without error, then this final step confirms that the subscription is working properly.
 
@@ -45,22 +51,30 @@ The above will list all content blobs that have become available in the previous
 # Script Documentation
 
 ## [Start a subscription](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#start-a-subscription)
-`.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -Start -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 This call will start subscribing to all audit logs.  To subscribe to a specific type (e.g. audit.general), you can use the -ContentType parameter.  Note that it can take up to 12 hours before any data is returned from the subscription.
 
 ## [Stop a subscription](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#stop-a-subscription)
-`.\Test-ManagementActivityAPI.ps1 -Stop -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -Stop -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 The above will stop the subscription meaning that no further logs will be collected.
 
 ## [List current subscription](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#list-current-subscriptions)
-`.\Test-ManagementActivityAPI.ps1 -List -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -List -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 This will list the current subscriptions.
 
 ## [List available content](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#list-available-content)
-`.\Test-ManagementActivityAPI.ps1 -ListContent -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey" `
+```
+.\Test-ManagementActivityAPI.ps1 -ListContent -AppId "AppId" -TenantId "TenantId" -AppSecretKey "SecretKey"
+```
 
 The will list all the content made available the previous day.  You can add `-RetrieveContent -SaveContentPath "c:\temp\auditdata"` to download the available content and save it (each content blob will be written to its own file in the specified path).
 
