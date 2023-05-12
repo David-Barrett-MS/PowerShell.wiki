@@ -1,4 +1,4 @@
-The Office 365 Management API provides a way to download all the audit logs for a tenant, but cannot by itself be used to search audit logs.  To search the audit logs, the downloaded data needs to be ingested to a suitable data store.  SIEMs can be used for this.
+The Office 365 Management API provides a way to download all the audit logs for a tenant, but cannot by itself be used to search audit logs.  To search the audit logs, the downloaded data needs to be ingested to a suitable data store.  SIEMs can be used for this, or a custom application backed by a suitable data store.
 
 For a small tenant, and for testing purposes, PowerShell can be used both to collect and query audit logs.  This guide gives an example of this.
 
