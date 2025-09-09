@@ -62,6 +62,49 @@ ab7b71d7-72e4-416a-8d57-4e44028aaffe         20 2023-01-04T10:42:25 ViewReport  
 32b078ef-c981-4656-ae34-44477eaf2185         20 2023-01-04T11:20:10 ShareReport   fc69f6a8-90cd-4047-977d-0c7689...
 ```
 
+## Comparing API data with Purview Export
+
+You can export data from the Purview Portal to a CSV.  This can be used to compare against data collected from the API as the below example shows.  Any events not found in either feed will be added to $missingEvents for further investigation.  If a recent event is missing from the API, likely it is delayed.
+
+```ps
+$powerevents = $events | where-object -FilterScript { $_.Workload.StartsWith("PowerPlatform") }
+$purviewevents = Import-CSV  -Path "E:\Scripts\demonmaths.co.uk\Analysis\From Purview. (PowerPlatform workload)csv.csv"
+
+# Check each API event is present in Purview export
+$missingEvents = @()
+foreach ($powerevent in $powerevents) {
+	$foundPurviewEvent = $false
+	foreach ($purviewevent in $purviewevents) {
+		if ($powerevent.Id -eq $purviewevent.RecordId) {
+			Write-Host "Found $($purviewevent.RecordId)" -ForegroundColor Green
+			$foundPurviewEvent = $true
+			break;
+		}
+	}
+	if (!$foundPurviewEvent) {
+		$missingEvents += $powerevent
+		Write-Host "Missing from Purview: $($powerevent.Id)" -ForegroundColor Red
+	}
+}
+
+# Check each Purview event is present in API feed
+foreach ($purviewevent in $purviewevents) {	
+	$foundAPIEvent = $false
+	foreach ($powerevent in $powerevents) {
+		if ($powerevent.Id -eq $purviewevent.RecordId) {
+			Write-Host "Found $($powerevent.Id)" -ForegroundColor Green
+			$foundAPIEvent = $true
+			break;
+		}
+	}
+	if (!$foundAPIEvent) {
+		$missingEvents += $purviewevent
+		Write-Host "Missing from API: $($purviewevent.RecordId)" -ForegroundColor Red
+	}
+}
+```
+
+
 ## Important notes
 
 - Please see [Troubleshooting the Office 365 Management API](https://learn.microsoft.com/en-us/office/office-365-management-api/troubleshooting-the-office-365-management-activity-api#frequently-asked-questions-about-the-office-365-management-activity-api) for answers to common questions regarding the API.
