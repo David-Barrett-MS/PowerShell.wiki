@@ -256,7 +256,7 @@ The script includes error handling, but should not be considered resilient:
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| **AppId** | String | No* | Application (client) ID obtained when registering the application in Azure AD |
+| **AppId** | String | Yes | Application (client) ID obtained when registering the application in Azure AD |
 | **AppSecretKey** | String | No | Application client secret key. If not specified, delegated permissions flow is used |
 | **RedirectUrl** | String | No | Redirect URL specified when registering the application in Azure AD. Default: `http://localhost/code`. Required for delegated permissions |
 | **TenantId** | String | No | Tenant ID. Default: `common` (multi-tenant). For single-tenant apps, specify your tenant ID |
@@ -267,8 +267,8 @@ The script includes error handling, but should not be considered resilient:
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| **SourceMailbox** | String | Yes* | Source mailbox email address. Required for export operations |
-| **TargetMailbox** | String | Yes* | Target mailbox email address. Required for import operations and mailbox-to-mailbox copies |
+| **SourceMailbox** | String | No | Source mailbox email address. Required for export operations |
+| **TargetMailbox** | String | No | Target mailbox email address. Required for import operations and mailbox-to-mailbox copies |
 | **Folders** | Array | No | Array of folder names to process. Default: `@("Inbox")`. Only used in export mode |
 | **CreateFolders** | Switch | No | If specified, folders will be created in the target mailbox if they don't exist |
 | **IncludeSubfolders** | Switch | No | If specified, subfolders of the specified folders will also be processed |
