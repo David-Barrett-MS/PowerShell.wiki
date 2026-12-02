@@ -2,6 +2,10 @@ Welcome to the PowerShell wiki!
 
 Browse the pages below for script documentation, usage examples, and troubleshooting guides.
 
+## Exchange Online
+
+- [Set mailbox working hours](Set-mailbox-working-hours) - Apply calendar working hours to selected or all mailboxes, with safe previews, time-zone guidance, and per-mailbox before/after evidence.
+
 ## Microsoft Graph
 
 - [ImportExport-Messages.ps1](https://github.com/David-Barrett-MS/PowerShell/wiki/ImportExport%E2%80%90Messages.ps1) - Export, import, and copy email messages between Exchange Online mailboxes using Microsoft Graph, with authentication guidance and usage examples.
