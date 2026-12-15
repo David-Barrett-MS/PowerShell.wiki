@@ -12,14 +12,43 @@ The script uses the Microsoft Graph beta endpoint for mailbox administration and
 
 ## Prerequisites
 
-- **Microsoft Graph API Permissions**: The application must be registered in Azure AD with appropriate permissions
-  - For app-only: `MailboxSettings.ReadWrite` (application permission)
-  - For delegated: `MailboxSettings.ReadWrite` (delegated permission)
+- **Microsoft Graph API Permissions**: Register the application in Microsoft Entra ID (Azure AD) and configure the permissions below for the operations you use. Select **Application** permissions for app-only authentication or **Delegated** permissions for interactive authentication.
 - **PowerShell 5.1 or higher** (PowerShell 7.4+ recommended for timeout support)
 - **Azure AD Application Registration** with:
   - Application (client) ID
   - Tenant ID
   - Client secret (for app-only) OR redirect URL (for delegated permissions)
+
+### Required permissions by API call
+
+The script uses both the beta mailbox import/export APIs and the v1.0 mail folder APIs. Permissions for one API family do not replace permissions for the other.
+
+| Script operation and documented API | Application permission (app-only) | Delegated permission (work or school account) |
+|---|---|---|
+| Resolve a source or target folder: [`GET /users/{id}/mailFolders/{id}`](https://learn.microsoft.com/en-us/graph/api/mailfolder-get?view=graph-rest-1.0) | `Mail.ReadBasic.All` | `Mail.ReadBasic` |
+| Find nested folders and enumerate subfolders: [`GET /users/{id}/mailFolders/{id}/childFolders`](https://learn.microsoft.com/en-us/graph/api/mailfolder-list-childfolders?view=graph-rest-1.0) | `Mail.ReadBasic.All` | `Mail.ReadBasic` |
+| Create missing target folders with `-CreateFolders`: [`POST /users/{id}/mailFolders/{id}/childFolders`](https://learn.microsoft.com/en-us/graph/api/mailfolder-post-childfolders?view=graph-rest-1.0) | `Mail.ReadWrite` | `Mail.ReadWrite` |
+| List source items and read each item's metadata: [`GET /admin/exchange/mailboxes/{id}/folders/{id}/items`](https://learn.microsoft.com/en-us/graph/api/mailboxfolder-list-items?view=graph-rest-beta) and [`GET .../items/{id}`](https://learn.microsoft.com/en-us/graph/api/mailboxitem-get?view=graph-rest-beta) | `MailboxItem.Read.All` | `MailboxItem.Read` |
+| Export source item data: [`POST /admin/exchange/mailboxes/{id}/exportItems`](https://learn.microsoft.com/en-us/graph/api/mailbox-exportitems?view=graph-rest-beta) | `MailboxItem.Export.All` | `MailboxItem.Export` |
+| Create a target import session: [`POST /admin/exchange/mailboxes/{id}/createImportSession`](https://learn.microsoft.com/en-us/graph/api/mailbox-createimportsession?view=graph-rest-beta) | `MailboxItem.ImportExport.All` | `MailboxItem.ImportExport` |
+
+These are the least-privileged permissions documented for each call. `Mail.Read` or `Mail.ReadWrite` also covers folder reads in place of `Mail.ReadBasic.All` (application) or `Mail.ReadBasic` (delegated). `MailboxItem.ReadWrite.All` / `MailboxItem.ReadWrite` can replace the corresponding `MailboxItem.Read.All` / `MailboxItem.Read` permission. `MailboxItem.ImportExport.All` / `MailboxItem.ImportExport` also covers export, so a separate export permission is unnecessary when importing and exporting.
+
+### Permission sets by scenario
+
+For mailboxes owned by the signed-in user in delegated mode, or accessible to the application in app-only mode:
+
+| Scenario | Application permissions (app-only) | Delegated permissions |
+|---|---|---|
+| Export to the file system | `Mail.ReadBasic.All`, `MailboxItem.Read.All`, `MailboxItem.Export.All` | `Mail.ReadBasic`, `MailboxItem.Read`, `MailboxItem.Export` |
+| Import from the file system into existing folders | `Mail.ReadBasic.All`, `MailboxItem.ImportExport.All` | `Mail.ReadBasic`, `MailboxItem.ImportExport` |
+| Copy between mailboxes | `Mail.ReadBasic.All`, `MailboxItem.Read.All`, `MailboxItem.ImportExport.All` | `Mail.ReadBasic`, `MailboxItem.Read`, `MailboxItem.ImportExport` (subject to mailbox access restrictions below) |
+
+- **With `-CreateFolders`**: Replace the folder-read permission with `Mail.ReadWrite` for the target mailbox. The mailbox item permissions are still required.
+- **Consent**: All application permissions require administrator consent. Delegated `MailboxItem.Export` and `MailboxItem.ImportExport` also require administrator consent; see the [permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference). Grant consent before running the script. It requests Graph tokens using `.default`, so adding permissions requires granting the new consent and obtaining a new token.
+- **Delegated mailbox access**: Delegated permissions do not grant unrestricted access to other users' mailboxes. For the v1.0 folder calls against shared or delegated mailboxes, use `Mail.Read.Shared` for reads or `Mail.ReadWrite.Shared` for folder creation, and ensure the signed-in user has the corresponding mailbox/folder access. See [shared or delegated folder access](https://learn.microsoft.com/en-us/graph/outlook-share-messages-folders). These shared-mail permissions do not replace the beta `MailboxItem.*` permissions or grant cross-mailbox access to those APIs. Use app-only authentication for unattended cross-mailbox copies.
+- **Import upload**: The URL returned by `createImportSession` is preauthenticated. The subsequent upload does not require an additional Graph permission or an Authorization header.
+- **Not required**: `MailboxSettings.ReadWrite` is not used by this script and does not authorize the calls above. Personal Microsoft accounts are not supported by the beta mailbox import/export APIs.
 
 ## Authentication
 
